@@ -1,5 +1,6 @@
 # Gota
 
-Em construcao.
+Registre cada copo de água com um toque e veja quanto falta para a meta do dia.
+Os dados ficam só no seu navegador: sem cadastro, sem notificações.
 
-Projeto especificado e construído com o Skeletron (desenvolvimento guiado por especificação com agentes de IA).
+> Repositório temporário de teste do Skeletron (andaime de desenvolvimento guiado por especificação). Será apagado.

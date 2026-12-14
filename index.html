@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gota</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    // Aplica o tema salvo antes de desenhar a página (evita piscar)
+    try { if (localStorage.getItem('gota:tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="marca">
+      <img src="assets/img/logo.svg" alt="" width="32" height="32">
+      <span>Gota</span>
+    </div>
+    <button type="button" class="botao-tema" id="botao-tema" aria-label="Mudar para tema escuro">☾</button>
+  </header>
+
+  <nav class="abas" aria-label="Telas">
+    <button type="button" class="aba" data-tela="hoje" aria-current="page">Hoje</button>
+    <button type="button" class="aba" data-tela="historico">Histórico</button>
+    <button type="button" class="aba" data-tela="ajustes">Ajustes</button>
+  </nav>
+
+  <main>
+    <section class="tela" id="tela-hoje" aria-labelledby="titulo-hoje">
+      <h1 id="titulo-hoje" class="invisivel">Hoje</h1>
+      <div class="painel-hoje" aria-live="polite">
+        <p class="total" id="total-hoje">0 ml</p>
+        <p class="de-meta" id="de-meta">de 2000 ml</p>
+        <div class="barra" id="barra" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="barra-preenchida" id="barra-preenchida"></div>
+        </div>
+        <p class="falta" id="falta">faltam 2000 ml</p>
+      </div>
+      <div class="acoes">
+        <button type="button" class="botao-principal" id="botao-copo">+ 1 copo</button>
+        <button type="button" class="botao-secundario" id="botao-desfazer">Desfazer</button>
+      </div>
+    </section>
+
+    <section class="tela" id="tela-historico" aria-labelledby="titulo-historico" hidden>
+      <h1 id="titulo-historico">Últimos 7 dias</h1>
+      <ol class="grafico" id="grafico"></ol>
+    </section>
+
+    <section class="tela" id="tela-ajustes" aria-labelledby="titulo-ajustes" hidden>
+      <h1 id="titulo-ajustes">Ajustes</h1>
+      <form class="form-meta" id="form-meta" novalidate>
+        <label for="campo-meta">Meta diária (ml)</label>
+        <input type="number" id="campo-meta" min="500" max="5000" step="250" inputmode="numeric" aria-describedby="mensagem-meta">
+        <button type="submit" class="botao-secundario">Salvar</button>
+        <p class="mensagem" id="mensagem-meta" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
